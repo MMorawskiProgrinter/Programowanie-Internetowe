@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dodaj</title>
+    </head>
+    <body>
+        <header>
+            <h1>Dodaj książke</h1>
+        </header>
+
+        <form action='/add/' method='post'>
+            {% csrf_token %}
+            {{form}}
+            <input type="submit" value="Dodaj" />
+        </form>
+
+        <h2><a href="/">Powrót do strony głównej</a></h2>
+    </body>
+</html>

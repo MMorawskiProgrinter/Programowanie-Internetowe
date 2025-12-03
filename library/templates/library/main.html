@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Książki</title>
+    </head>
+    <body>
+        <header>
+            <h1>Książki</h1>
+        </header>
+        <h2><a href="add/">Dodaj książke</a></h2>
+
+        <form action='/' method='post'>
+            {% csrf_token %}
+            {{form}}
+            <input type="submit" value="Szukaj po autorze" />
+        </form>
+        <p><a href="/">Pokaż wszystkie</a></p>
+
+        {% for Book in Books %}
+        <article>
+            <h2>{{ Book.title }}, {{Book.author}}</h2>
+            <time>published: {{ Book.publication_date }}</time>
+            <p><a href="{{ Book.title }}/edit/">Edytuj</a></p>
+            <p><a href="{{ Book.title }}/delete/">Usuń</a></p>
+            <p>{{ post.text|linebreaksbr }}</p>
+        </article>
+        {% endfor %}
+    </body>
+</html>
